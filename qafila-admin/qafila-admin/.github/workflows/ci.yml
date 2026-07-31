@@ -1,0 +1,30 @@
+name: Qafila Admin CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_API_URL: https://api.qafila.example.com/api
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: تثبيت الحزم
+        run: npm ci
+
+      - name: فحص أنواع TypeScript
+        run: npx tsc --noEmit
+
+      - name: بناء المشروع
+        run: npm run build
